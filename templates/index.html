@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Age Prediction System</h1>
+            <p>Predict age from face and voice features</p>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <section class="prediction-form">
+                <h2>Upload Image and Record Voice</h2>
+                <form id="prediction-form" method="POST" enctype="multipart/form-data" action="/predict">
+                    <div class="form-group">
+                        <label for="image">Upload Your Photo:</label>
+                        <input type="file" id="image" name="image" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="audio">Record Your Voice:</label>
+                        <input type="file" id="audio" name="audio" accept="audio/*" required>
+                    </div>
+                    <button type="submit">Predict My Age</button>
+                </form>
+            </section>
+            <section class="prediction-results">
+                <h2>Prediction Results</h2>
+                <div id="age-result" class="result-box">
+                    <!-- Prediction results will be displayed here -->
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>© 2024 Age Prediction System. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
